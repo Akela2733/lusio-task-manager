@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Dev/test scripts (may contain secrets)
+test-rls.js
+seed.js
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
