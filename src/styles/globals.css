@@ -985,6 +985,35 @@ tbody tr:hover { background: var(--bg-hover); }
 /* ── Settings ────────────────────────────────────────────────────────── */
 .settings-section { display: flex; flex-direction: column; gap: 20px; }
 
+/* ── Messages ────────────────────────────────────────────────────────── */
+.messages-layout {
+  display: flex;
+  height: calc(100vh - 200px);
+  gap: 20px;
+}
+
+.messages-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.messages-chat-area {
+  flex: 1;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
 /* ── Platform Pills ──────────────────────────────────────────────────── */
 .platform-pill {
   display: inline-flex;
@@ -1018,43 +1047,216 @@ tbody tr:hover { background: var(--bg-hover); }
 }
 
 /* ── Responsive ──────────────────────────────────────────────────────── */
+
+/* ── Tablet (1024px) ─────────────────────────────────────────────────── */
 @media (max-width: 1024px) {
   .dashboard-grid { grid-template-columns: 1fr; }
   .order-detail-grid { grid-template-columns: 1fr; }
+  .report-grid { grid-template-columns: repeat(3, 1fr); }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
+/* ── Small Tablet / Large Mobile (768px) ─────────────────────────────── */
 @media (max-width: 768px) {
-  :root { --sidebar-width: 0px; }
+  :root {
+    --sidebar-width: 0px;
+    --header-height: 56px;
+  }
 
+  /* Sidebar: off-canvas */
   .sidebar {
     transform: translateX(-260px);
     width: 260px;
+    z-index: 200;
   }
-
   .sidebar.open {
     transform: translateX(0);
     box-shadow: var(--shadow-lg);
   }
-
   .sidebar-overlay.visible { display: block; }
 
+  /* Layout */
   .app-main { margin-left: 0; }
-  .header { left: 0; }
+  .header { left: 0; padding: 0 16px; }
+  .header-title { font-size: 15px; }
   .hamburger { display: flex; }
+  .page-content { padding: 14px; }
 
-  .page-content { padding: 16px; }
+  /* Login: hide left panel */
   .login-left { display: none; }
-  .login-right { width: 100%; padding: 40px 24px; }
+  .login-right { width: 100%; padding: 32px 20px; min-height: 100vh; }
+  .login-form-wrap { max-width: 100%; }
+  .login-title { font-size: 22px; }
+
+  /* Forms */
   .form-row { grid-template-columns: 1fr; }
-  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Grids */
+  .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .employee-grid { grid-template-columns: 1fr; }
   .package-grid { grid-template-columns: 1fr; }
+  .report-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Tables: horizontal scroll */
+  .table-wrapper { border-radius: var(--radius-md); }
+  table { min-width: 640px; }
+
+  /* Modal: full bottom sheet on mobile */
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-height: 92vh;
+  }
+  .modal-sm, .modal-md, .modal-lg { max-width: 100%; width: 100%; }
+
+  /* Order detail meta */
+  .order-meta-grid { grid-template-columns: 1fr; gap: 10px; }
+
+  /* Page header */
+  .page-header { flex-direction: column; gap: 12px; }
+  .page-header .btn { width: 100%; justify-content: center; }
+  .page-header-text h1 { font-size: 20px; }
+
+  /* Toolbar */
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .search-input-wrap { min-width: unset; }
+
+  /* Status steps — compress labels */
+  .step-label { font-size: 9px; }
+
+  /* Dashboard grid */
+  .dashboard-grid { grid-template-columns: 1fr; }
+
+  /* Chart */
+  .chart-container { height: 200px; }
+
+  /* Card padding reduce */
+  .card { padding: 16px; }
+
+  /* Employee card stack vertically nicely */
+  .employee-card { flex-direction: column; gap: 10px; }
+  .employee-avatar { width: 42px; height: 42px; font-size: 15px; }
+  .employee-actions { flex-wrap: wrap; }
+
+  /* File upload */
+  .file-drop-zone { padding: 20px; }
+
+  /* Header icon buttons — hide non-essentials */
+  .header-right .header-icon-btn:not(:last-child) { display: none; }
+
+  /* Pagination */
+  .pagination { flex-direction: column; gap: 8px; text-align: center; }
+
+  /* Buttons in table cells */
+  td .btn { padding: 5px 9px; font-size: 11px; }
 }
 
-@media (max-width: 480px) {
-  .stat-grid { grid-template-columns: 1fr; }
-  .toolbar { flex-direction: column; align-items: stretch; }
+/* ── Mobile (640px) ──────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat-value { font-size: 22px; }
+  .stat-card { padding: 14px; }
+
+  /* Package cards */
+  .package-price { font-size: 28px; }
+
+  /* Messages layout */
+  .messages-layout { flex-direction: column; }
+  .messages-sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  /* Modal body padding */
+  .modal-body { padding: 16px; gap: 12px; }
+  .modal-header { padding: 14px 16px; }
+  .modal-footer { padding: 12px 16px; flex-direction: column-reverse; }
+  .modal-footer .btn { width: 100%; justify-content: center; }
+
+  /* Status bar */
+  .status-steps { overflow-x: auto; padding-bottom: 4px; }
+  .status-step { min-width: 60px; }
+
+  /* Page content extra tight */
+  .page-content { padding: 12px; }
+
+  /* Table scroll container */
+  .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Back button */
+  .back-btn { font-size: 12px; }
+
+  /* Toolbar: search full width */
+  .toolbar .btn { width: 100%; justify-content: center; }
+
+  /* Report grid */
+  .report-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .report-card-value { font-size: 20px; }
+
+  /* Header shrink */
+  .header-title { font-size: 14px; }
+  .header { padding: 0 12px; }
 }
+
+/* ── Small Mobile (480px) ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  :root { --header-height: 52px; }
+
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .report-grid { grid-template-columns: 1fr 1fr; }
+
+  .page-header-text h1 { font-size: 18px; }
+
+  /* Role tabs on login */
+  .role-tabs { gap: 6px; }
+  .role-tab { padding: 8px 6px; font-size: 12px; }
+
+  /* Tables — ensure scrollable */
+  table { min-width: 540px; }
+
+  /* Modal bottom sheet full width */
+  .modal { border-radius: 16px 16px 0 0; }
+
+  /* Card padding */
+  .card { padding: 14px; }
+  .card-header { margin-bottom: 14px; }
+
+  /* Employee card */
+  .employee-card { padding: 14px; }
+  .employee-name { font-size: 14px; }
+
+  /* File items */
+  .file-item { padding: 8px 10px; }
+
+  /* Buttons small */
+  .btn-sm { padding: 5px 10px; font-size: 11px; }
+
+  /* Sidebar logo area */
+  .sidebar-logo { padding: 16px 16px 12px; }
+}
+
+/* ── Very Small Mobile (360px) ───────────────────────────────────────── */
+@media (max-width: 360px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  .report-grid { grid-template-columns: 1fr; }
+
+  .login-right { padding: 24px 16px; }
+  .login-title { font-size: 20px; }
+
+  .page-content { padding: 10px; }
+
+  .btn { padding: 7px 12px; font-size: 12px; }
+  .btn-lg { padding: 10px 18px; font-size: 14px; }
+
+  .modal-body { padding: 12px; }
+  .modal-header { padding: 12px 14px; }
+
+  .card { padding: 12px; }
+}
+
 
 /* ── Profit/Amount Display ───────────────────────────────────────────── */
 .money-green { color: var(--accent-green); font-weight: 700; }

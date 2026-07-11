@@ -12,8 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Environment variables
+
+# Dev/test scripts (may contain secrets)
+test-rls.js
+seed.js
+
 # Editor directories and files
-.vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -22,3 +27,4 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+config.bat

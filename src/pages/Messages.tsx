@@ -57,17 +57,9 @@ export default function Messages() {
         </div>
       </div>
 
-      <div style={{ display: 'flex', height: 'calc(100vh - 200px)', gap: 24 }}>
+      <div className="messages-layout">
         {/* Users List */}
-        <div style={{
-          width: 300,
-          background: 'var(--bg-secondary)',
-          borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--border-color)',
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden'
-        }}>
+        <div className="messages-sidebar">
           <div style={{ padding: '16px', borderBottom: '1px solid var(--border-color)', fontWeight: 600 }}>
             Directory
           </div>
@@ -104,15 +96,7 @@ export default function Messages() {
         </div>
 
         {/* Chat Area */}
-        <div style={{
-          flex: 1,
-          background: 'var(--bg-secondary)',
-          borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--border-color)',
-          display: 'flex',
-          flexDirection: 'column',
-          overflow: 'hidden'
-        }}>
+        <div className="messages-chat-area">
           {selectedUser ? (
             <>
               {/* Chat Header */}
